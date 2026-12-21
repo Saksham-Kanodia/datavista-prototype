@@ -1,14 +1,23 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { useDemo } from '../context/DemoContext.jsx';
+import { supabase } from '../api/supabaseClient.js';
 import { StateBanner } from '../components/StateNotice.jsx';
+import { useDemo } from '../context/DemoContext.jsx';
 
 function getSafeReturnPath(searchParams) {
   const candidate = searchParams.get('next') || '/events';
-  if (typeof candidate === 'string' && candidate.startsWith('/') && !candidate.startsWith('//')) {
-    return candidate;
+
+  if (!candidate.startsWith('/') || candidate.startsWith('//')) {
+    return '/events';
   }
-  return '/events';
+
+  const destination = new URL(candidate, window.location.origin);
+
+  if (destination.origin !== window.location.origin) {
+    return '/events';
+  }
+
+  return `${destination.pathname}${destination.search}${destination.hash}`;
 }
 
 export default function SignupPage() {
@@ -23,21 +32,26 @@ export default function SignupPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [errors, setErrors] = useState({});
   const [formMessage, setFormMessage] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   function handleDemoContinue() {
     loginDemoStudent();
     navigate(returnPath, { replace: true });
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    const nextErrors = {};
 
-    if (!fullName.trim()) {
-      nextErrors.fullName = 'Enter a display name to validate this form.';
+    if (isSubmitting) return;
+
+    const nextErrors = {};
+    const trimmedName = fullName.trim();
+    const trimmedEmail = email.trim();
+
+    if (!trimmedName) {
+      nextErrors.fullName = 'Enter your name.';
     }
 
-    const trimmedEmail = email.trim();
     if (!trimmedEmail) {
       nextErrors.email = 'Enter an email address.';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
@@ -45,7 +59,7 @@ export default function SignupPage() {
     }
 
     if (password.length < 8) {
-      nextErrors.password = 'Use at least 8 characters for the preview validation check.';
+      nextErrors.password = 'Use at least 8 characters.';
     }
 
     if (confirmPassword !== password) {
@@ -53,17 +67,45 @@ export default function SignupPage() {
     }
 
     setErrors(nextErrors);
+    setFormMessage(null);
 
-    // Clear password fields immediately; never store them in localStorage or state.
-    setPassword('');
-    setConfirmPassword('');
+    if (Object.keys(nextErrors).length > 0) return;
 
-    if (Object.keys(nextErrors).length === 0) {
-      setFormMessage(
-        'Live account creation is not active in this prototype, no confirmation email was sent, and no password was saved. Click "Continue as Demo Student" to test event registration.'
-      );
-    } else {
-      setFormMessage(null);
+    if (!supabase) {
+      setFormMessage({
+        variant: 'error',
+        text: 'Account creation is not configured on this deployment.',
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const { error } = await supabase.auth.signUp({
+        email: trimmedEmail,
+        password,
+        options: {
+          data: { full_name: trimmedName },
+          emailRedirectTo: new URL('/login', window.location.origin).href,
+        },
+      });
+
+      if (error) throw error;
+
+      setFormMessage({
+        variant: 'success',
+        text: 'Check your inbox for the confirmation link.',
+      });
+    } catch (error) {
+      setFormMessage({
+        variant: 'error',
+        text: error.message || 'Could not create your account. Try again.',
+      });
+    } finally {
+      setPassword('');
+      setConfirmPassword('');
+      setIsSubmitting(false);
     }
   }
 
@@ -74,7 +116,7 @@ export default function SignupPage() {
           <div className="page-hero-rule" aria-hidden="true" />
           <h1 className="page-hero-title">Sign Up</h1>
           <p className="page-hero-lead">
-            Email sign-up layout prepared for review while the team decides between personal or college learner email accounts.
+            Create your DATAVISTA account and confirm your email address.
           </p>
         </div>
       </section>
@@ -83,24 +125,19 @@ export default function SignupPage() {
         <div className="container">
           <div className="auth-layout">
             <div className="auth-panel">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  onClick={handleDemoContinue}
-                >
-                  Continue as Demo Student
-                </button>
-                <p className="form-hint">
-                  Skip account creation and explore registration locally in this browser.
-                </p>
-              </div>
+              <button
+                type="button"
+                className="btn btn-outline-light"
+                onClick={handleDemoContinue}
+              >
+                Continue as Demo Student
+              </button>
 
-              <div className="auth-divider">or preview the registration form</div>
+              <div className="auth-divider">or create an account</div>
 
               {formMessage && (
-                <StateBanner variant="info" title="Prototype sign-up notice">
-                  {formMessage}
+                <StateBanner variant={formMessage.variant} title="Sign-up">
+                  {formMessage.text}
                 </StateBanner>
               )}
 
@@ -118,7 +155,6 @@ export default function SignupPage() {
                     onChange={(event) => setFullName(event.target.value)}
                     aria-invalid={Boolean(errors.fullName)}
                     aria-describedby={errors.fullName ? 'signup-name-error' : undefined}
-                    placeholder="Alex Sharma"
                   />
                   {errors.fullName && (
                     <span id="signup-name-error" className="form-error" role="alert">
@@ -140,7 +176,6 @@ export default function SignupPage() {
                     onChange={(event) => setEmail(event.target.value)}
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? 'signup-email-error' : undefined}
-                    placeholder="name@college.edu"
                   />
                   {errors.email && (
                     <span id="signup-email-error" className="form-error" role="alert">
@@ -164,14 +199,14 @@ export default function SignupPage() {
                     aria-describedby={
                       errors.password ? 'signup-password-error' : 'signup-password-hint'
                     }
-                    placeholder="Preview only — minimum 8 characters"
                   />
-                  <span id="signup-password-hint" className="form-hint">
-                    Do not use a real password. Password fields are cleared on submit and never saved.
-                  </span>
-                  {errors.password && (
+                  {errors.password ? (
                     <span id="signup-password-error" className="form-error" role="alert">
                       {errors.password}
+                    </span>
+                  ) : (
+                    <span id="signup-password-hint" className="form-hint">
+                      Use a unique password with at least 8 characters.
                     </span>
                   )}
                 </div>
@@ -188,8 +223,9 @@ export default function SignupPage() {
                     value={confirmPassword}
                     onChange={(event) => setConfirmPassword(event.target.value)}
                     aria-invalid={Boolean(errors.confirmPassword)}
-                    aria-describedby={errors.confirmPassword ? 'signup-confirm-error' : undefined}
-                    placeholder="Re-enter sample password"
+                    aria-describedby={
+                      errors.confirmPassword ? 'signup-confirm-error' : undefined
+                    }
                   />
                   {errors.confirmPassword && (
                     <span id="signup-confirm-error" className="form-error" role="alert">
@@ -198,15 +234,13 @@ export default function SignupPage() {
                   )}
                 </div>
 
-                <button type="submit" className="btn btn-dark">
-                  Validate Sign-Up Form
+                <button type="submit" className="btn btn-dark" disabled={isSubmitting}>
+                  {isSubmitting ? 'Creating account…' : 'Create account'}
                 </button>
               </form>
 
               <div className="auth-links">
-                <Link
-                  to={`/login${searchParams.get('next') ? `?next=${encodeURIComponent(searchParams.get('next'))}` : ''}`}
-                >
+                <Link to={`/login?next=${encodeURIComponent(returnPath)}`}>
                   Already have an account? Sign in
                 </Link>
               </div>
