@@ -241,7 +241,7 @@ export default function SignupPage() {
 
               <div className="auth-links">
                 <Link to={`/login?next=${encodeURIComponent(returnPath)}`}>
-                  Already have an account? Sign in
+                  Already have an account? Login
                 </Link>
               </div>
             </div>

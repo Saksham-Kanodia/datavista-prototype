@@ -213,6 +213,7 @@ code {
 .header-actions {
   display: none;
   align-items: center;
+  gap: 8px;
   flex-shrink: 0;
 }
 
@@ -281,6 +282,9 @@ code {
 }
 
 .mobile-drawer-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: 20px;
 }
 

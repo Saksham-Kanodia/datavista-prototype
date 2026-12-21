@@ -45,7 +45,7 @@ export default function ForgotPasswordPage() {
             <div className="auth-panel">
               {checked && (
                 <StateBanner variant="info" title="No email was sent">
-                  Your email format looks valid, but password reset delivery is not connected yet. Return to Sign In and use <strong>Continue as Demo Student</strong> to explore the prototype.
+                  Your email format looks valid, but password reset delivery is not connected yet. Return to Login and use <strong>Continue as Demo Student</strong> to explore the prototype.
                 </StateBanner>
               )}
 
@@ -81,7 +81,7 @@ export default function ForgotPasswordPage() {
               </form>
 
               <div className="auth-links">
-                <Link to="/login">Back to Sign In</Link>
+                <Link to="/login">Back to Login</Link>
                 <Link to="/events">Explore Events</Link>
               </div>
             </div>

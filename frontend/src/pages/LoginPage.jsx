@@ -64,7 +64,7 @@ export default function LoginPage() {
       <section className="page-hero print-surface">
         <div className="container">
           <div className="page-hero-rule" aria-hidden="true" />
-          <h1 className="page-hero-title">Sign In</h1>
+          <h1 className="page-hero-title">Login</h1>
           <p className="page-hero-lead">
             {eventTitle
               ? `Continue to return directly to ${eventTitle} and finish your demo registration.`
@@ -166,7 +166,7 @@ export default function LoginPage() {
                   </div>
 
                   <button type="submit" className="btn btn-dark">
-                    Test Sign-In Form
+                    Test Login Form
                   </button>
                 </form>
 

@@ -59,9 +59,14 @@ export default function Layout({ children }) {
                 Sign Out
               </button>
             ) : (
-              <Link to="/login" className="btn btn-primary btn-sm">
-                Sign In
-              </Link>
+              <>
+                <Link to="/login" className="btn btn-primary btn-sm">
+                  Login
+                </Link>
+                <Link to="/signup" className="btn btn-outline-dark btn-sm">
+                  Sign Up
+                </Link>
+              </>
             )}
           </div>
 
@@ -99,9 +104,14 @@ export default function Layout({ children }) {
                 Sign Out ({session.name})
               </button>
             ) : (
-              <Link to="/login" className="btn btn-primary">
-                Sign In
-              </Link>
+              <>
+                <Link to="/login" className="btn btn-primary" onClick={() => setMenuOpen(false)}>
+                  Login
+                </Link>
+                <Link to="/signup" className="btn btn-outline-dark" onClick={() => setMenuOpen(false)}>
+                  Sign Up
+                </Link>
+              </>
             )}
           </div>
         </div>
@@ -147,7 +157,7 @@ export default function Layout({ children }) {
               <ul className="footer-list">
                 <li>
                   <Link className="footer-link" to="/login">
-                    Sign In
+                    Login
                   </Link>
                 </li>
                 <li>
