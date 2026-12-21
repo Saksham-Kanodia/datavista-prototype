@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext.jsx';
 import { DemoProvider } from './context/DemoContext.jsx';
 import Layout from './components/Layout.jsx';
 import HomePage from './pages/HomePage.jsx';
@@ -15,22 +16,24 @@ import NotFoundPage from './pages/NotFoundPage.jsx';
 export default function App() {
   return (
     <BrowserRouter>
-      <DemoProvider>
-        <Layout>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/events" element={<EventsPage />} />
-            <Route path="/events/:eventId" element={<EventDetailPage />} />
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/signup" element={<SignupPage />} />
-            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-            <Route path="/my-registrations" element={<MyRegistrationsPage />} />
-            <Route path="/organizer" element={<OrganizerPage />} />
-            <Route path="/editions" element={<EditionsPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Layout>
-      </DemoProvider>
+      <AuthProvider>
+        <DemoProvider>
+          <Layout>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/events" element={<EventsPage />} />
+              <Route path="/events/:eventId" element={<EventDetailPage />} />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/signup" element={<SignupPage />} />
+              <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+              <Route path="/my-registrations" element={<MyRegistrationsPage />} />
+              <Route path="/organizer" element={<OrganizerPage />} />
+              <Route path="/editions" element={<EditionsPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Layout>
+        </DemoProvider>
+      </AuthProvider>
     </BrowserRouter>
   );
 }

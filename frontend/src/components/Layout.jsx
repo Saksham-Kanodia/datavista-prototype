@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { supabase } from '../api/supabaseClient.js';
+import { useAuth } from '../context/AuthContext.jsx';
 import { useDemo } from '../context/DemoContext.jsx';
 
 const NAV_ITEMS = [
@@ -13,6 +15,9 @@ const NAV_ITEMS = [
 export default function Layout({ children }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { session, logoutDemo } = useDemo();
+  const { accountSession } = useAuth();
+  const [signOutError, setSignOutError] = useState('');
+  const isSignedIn = Boolean(accountSession || session);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -21,7 +26,17 @@ export default function Layout({ children }) {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [location.pathname]);
 
-  function handleSignOut() {
+  async function handleSignOut() {
+    setSignOutError('');
+    if (accountSession) {
+      try {
+        const { error } = await supabase.auth.signOut({ scope: 'local' });
+        if (error) throw error;
+      } catch {
+        setSignOutError('Could not sign out. Please try again.');
+        return;
+      }
+    }
     logoutDemo();
     setMenuOpen(false);
     if (location.pathname === '/my-registrations') {
@@ -54,7 +69,7 @@ export default function Layout({ children }) {
           </nav>
 
           <div className="header-actions">
-            {session ? (
+            {isSignedIn ? (
               <button type="button" className="btn btn-outline-dark btn-sm" onClick={handleSignOut}>
                 Sign Out
               </button>
@@ -99,9 +114,9 @@ export default function Layout({ children }) {
             ))}
           </nav>
           <div className="mobile-drawer-footer">
-            {session ? (
+            {isSignedIn ? (
               <button type="button" className="btn btn-outline-dark" onClick={handleSignOut}>
-                Sign Out ({session.name})
+                Sign Out
               </button>
             ) : (
               <>
@@ -118,6 +133,7 @@ export default function Layout({ children }) {
       )}
 
       <main id="main-content" className="main-content" tabIndex={-1}>
+        {signOutError && <p className="container form-error" role="alert">{signOutError}</p>}
         {children}
       </main>
 

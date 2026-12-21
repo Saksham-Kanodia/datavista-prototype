@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { fetchEventById } from '../api/eventsApi.js';
 import { EVENT_STATUS_LABELS } from '../data/events.js';
+import { useAuth } from '../context/AuthContext.jsx';
 import { useDemo } from '../context/DemoContext.jsx';
 import EventArtwork from '../components/EventArtwork.jsx';
 import { StateBanner } from '../components/StateNotice.jsx';
@@ -11,6 +12,7 @@ export default function EventDetailPage() {
   const { eventId } = useParams();
   const navigate = useNavigate();
   const { session, isRegisteredForEvent, registerForEvent, storageNotice } = useDemo();
+  const { accountSession } = useAuth();
 
   const [event, setEvent] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -278,7 +280,11 @@ export default function EventDetailPage() {
               </div>
 
               {event.status === 'open' ? (
-                registered ? (
+                accountSession ? (
+                  <StateBanner variant="info" title="You’re logged in">
+                    Live event registration is coming soon.
+                  </StateBanner>
+                ) : registered ? (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                     <StateBanner variant="success" title="Already registered">
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
