@@ -55,7 +55,7 @@ export default function HomePage() {
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <Link to="/editions" className="btn btn-outline-dark">
-                Past Editions
+                Past Gallery
               </Link>
             </div>
           </div>
@@ -187,13 +187,12 @@ export default function HomePage() {
         <div className="container">
           <div className="section-header section-header--split">
             <div>
-              <p className="section-label">Sample Gallery Preview</p>
               <h2 id="gallery-heading" className="section-title">
-                From the Archive
+                Past Gallery
               </h2>
             </div>
             <Link to="/editions" className="btn btn-outline-light btn-sm">
-              Past Editions
+              Past Gallery
               <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </div>

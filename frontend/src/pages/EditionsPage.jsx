@@ -10,9 +10,9 @@ export default function EditionsPage() {
       <section className="page-hero print-surface">
         <div className="container">
           <div className="page-hero-rule" aria-hidden="true" />
-          <h1 className="page-hero-title">Past Editions</h1>
+          <h1 className="page-hero-title">Past Gallery</h1>
           <p className="page-hero-lead">
-            Archive organized by year. Temporary photography below is marked as sample images until official DATAVISTA photos are supplied.
+            Explore past DATAVISTA editions by year. The gallery uses sample images for this prototype.
           </p>
         </div>
       </section>
@@ -20,8 +20,7 @@ export default function EditionsPage() {
       <section className="section">
         <div className="container">
           <div className="section-header">
-            <p className="section-label">Sample Gallery Carousel</p>
-            <h2 className="section-title">Featured Images</h2>
+            <h2 className="section-title">Gallery Highlights</h2>
             <p className="section-lead">
               One large image at a time. Use Previous and Next buttons, swipe on touch or pointer devices, or focus the gallery and press Left or Right arrow keys.
             </p>

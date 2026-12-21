@@ -14,14 +14,16 @@ export function isRemoteApiConfigured() {
 
 function normalizeEvent(raw) {
   if (!raw || typeof raw !== 'object') return null;
+  const id = String(raw.id || raw.slug || '');
+  const sampleCategory = SAMPLE_EVENTS.find((event) => event.id === id)?.category;
   const status = String(raw.status || 'open').toLowerCase();
   const normalizedStatus =
     status === 'full' || status === 'closed' ? status : 'open';
 
   return {
-    id: String(raw.id || raw.slug || ''),
+    id,
     title: String(raw.title || 'Untitled Event'),
-    category: String(raw.category || 'General'),
+    category: String(raw.category || sampleCategory || 'General'),
     featured: Boolean(raw.featured),
     date: String(raw.date || 'Date to be announced'),
     isoDate: String(raw.isoDate || raw.iso_date || ''),

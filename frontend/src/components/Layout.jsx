@@ -5,7 +5,7 @@ import { useDemo } from '../context/DemoContext.jsx';
 
 const NAV_ITEMS = [
   { to: '/events', label: 'Events' },
-  { to: '/editions', label: 'Past Editions' },
+  { to: '/editions', label: 'Past Gallery' },
   { to: '/my-registrations', label: 'My Registrations' },
   { to: '/organizer', label: 'Organizer' }
 ];
@@ -131,7 +131,7 @@ export default function Layout({ children }) {
                 </li>
                 <li>
                   <Link className="footer-link" to="/editions">
-                    Past Editions
+                    Past Gallery
                   </Link>
                 </li>
                 <li>

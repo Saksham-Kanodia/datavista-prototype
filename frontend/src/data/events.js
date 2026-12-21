@@ -2,7 +2,7 @@ export const SAMPLE_EVENTS = [
   {
     id: 'data-sprint',
     title: 'Data Sprint',
-    category: 'Challenge',
+    category: 'Hackathons',
     featured: true,
     date: 'Sample Day 1 · 10:00',
     isoDate: '2026-03-14',
@@ -35,7 +35,7 @@ export const SAMPLE_EVENTS = [
   {
     id: 'visual-essay',
     title: 'Visual Essay Lab',
-    category: 'Workshop',
+    category: 'Workshops',
     featured: true,
     date: 'Sample Day 1 · 14:30',
     isoDate: '2026-03-14',
@@ -67,8 +67,8 @@ export const SAMPLE_EVENTS = [
   {
     id: 'query-arena',
     title: 'Query Arena',
-    category: 'Competition',
-    featured: true,
+    category: 'Hackathons',
+    featured: false,
     date: 'Sample Day 2 · 11:00',
     isoDate: '2026-03-15',
     venue: 'Main Lecture Hall (Sample)',
@@ -76,7 +76,7 @@ export const SAMPLE_EVENTS = [
     format: 'Individual',
     duration: '90 minutes',
     shortDescription:
-      'Timed SQL and structured reasoning rounds focused on clarity, correctness, and clean query logic.',
+      'A mini SQL hackathon with timed challenges on filtering, joins, and debugging.',
     description:
       'Three escalating rounds challenge participants to read schema diagrams carefully, debug edge cases, and write clean queries against a synthetic campus dataset. Replace this placeholder summary once the organizing team finalizes problem tracks.',
     schedule: [
@@ -98,9 +98,9 @@ export const SAMPLE_EVENTS = [
   },
   {
     id: 'ethics-roundtable',
-    title: 'Data & Society Roundtable',
-    category: 'Talk',
-    featured: false,
+    title: 'Internship Talk',
+    category: 'Internship Talk',
+    featured: true,
     date: 'Sample Day 2 · 15:00',
     isoDate: '2026-03-15',
     venue: 'Library Seminar Room (Sample)',
@@ -108,19 +108,19 @@ export const SAMPLE_EVENTS = [
     format: 'Moderated Session',
     duration: '75 minutes',
     shortDescription:
-      'An intimate table discussion on sampling bias, consent, and transparency in everyday student research.',
+      'A practical Q&A on finding internships, preparing applications, and talking about your projects.',
     description:
-      'Designed as a small-circle conversation rather than a lecture, this session examines real case prompts around data collection on campus. Currently marked as full in this prototype to demonstrate the full-capacity registration state.',
+      'Bring your questions about applications, interviews, and choosing a first internship. The session uses sample examples and is marked full to demonstrate the registration limit.',
     schedule: [
-      { time: '14:50', label: 'Seating and discussion prompt cards (sample)' },
-      { time: '15:00', label: 'Opening framing and case introductions' },
-      { time: '15:25', label: 'Small-group table debate' },
-      { time: '16:00', label: 'Shared takeaways and closing notes' }
+      { time: '14:50', label: 'Seating and question collection (sample)' },
+      { time: '15:00', label: 'Finding and shortlisting internships' },
+      { time: '15:25', label: 'Applications, portfolios, and interviews' },
+      { time: '16:00', label: 'Open Q&A and closing notes' }
     ],
     eligibility:
       'Open across all disciplines; seating in this sample event is intentionally capped to demonstrate the full state.',
     rules: [
-      'Advance registration is required for the roundtable format.',
+      'Advance registration is required.',
       'Please avoid recording fellow participants without explicit consent.',
       'Questions can be shared in advance once final intake forms open.'
     ],
@@ -131,7 +131,7 @@ export const SAMPLE_EVENTS = [
   {
     id: 'notebook-clinic',
     title: 'Reproducible Notebook Clinic',
-    category: 'Workshop',
+    category: 'Workshops',
     featured: false,
     date: 'Sample Day 3 · 10:30',
     isoDate: '2026-03-16',
@@ -161,37 +161,37 @@ export const SAMPLE_EVENTS = [
   },
   {
     id: 'poster-showcase',
-    title: 'Exhibition Poster Call',
-    category: 'Showcase',
+    title: 'Data Poster Workshop',
+    category: 'Workshops',
     featured: false,
     date: 'Sample Day 3 · 14:00',
     isoDate: '2026-03-16',
     venue: 'North Corridor Gallery (Sample)',
     status: 'closed',
-    format: 'Display Submission',
-    duration: 'All afternoon',
+    format: 'Hands-on Session',
+    duration: '2 hours',
     shortDescription:
-      'Print-ready student data posters curated for the corridor walkthrough. Marked closed to preview the deadline state.',
+      'Turn a chart or dataset into a clear, print-ready poster.',
     description:
-      'A gallery showcase highlighting student research diagrams, maps, and visual experiments. Submissions are marked closed in this prototype so reviewers can inspect how past-deadline events render across cards and detail routes.',
+      'Work through poster layout, chart labeling, and source notes, then review drafts with a partner. Registration is closed for this sample session.',
     schedule: [
-      { time: '13:00', label: 'Print mounting and gallery prep (sample)' },
-      { time: '14:00', label: 'Open corridor viewing' },
-      { time: '16:00', label: 'Creator walkthroughs' }
+      { time: '14:00', label: 'Poster layout and chart choices (sample)' },
+      { time: '14:30', label: 'Build a poster draft' },
+      { time: '15:30', label: 'Peer review' }
     ],
     eligibility:
-      'Sample submission window for individual or collaborative student works.',
+      'Open to students interested in presenting data or research visually.',
     rules: [
-      'Final posters must fit the exhibition wall template shared by the design team.',
+      'Bring a sample dataset or chart to work with.',
       'Include clear source notes at the bottom of each printed sheet.'
     ],
     artwork: null,
-    artworkAlt: 'Geometric data-inspired placeholder illustration for Exhibition Poster Call.',
+    artworkAlt: 'Geometric data-inspired placeholder illustration for Data Poster Workshop.',
     artworkVariant: 'grid'
   }
 ];
 
-export const EVENT_CATEGORIES = ['All', 'Challenge', 'Workshop', 'Competition', 'Talk', 'Showcase'];
+export const EVENT_CATEGORIES = ['All', 'Workshops', 'Hackathons', 'Internship Talk'];
 
 export const EVENT_STATUS_LABELS = {
   open: 'Open',
