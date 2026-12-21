@@ -14,7 +14,7 @@ export const SAMPLE_EVENTS = [
   {
     ...upcomingDetails,
     id: "workshop",
-    title: "Workshop",
+    title: "Workshops",
     category: "Workshops",
     featured: true,
     format: "Hands-on session",

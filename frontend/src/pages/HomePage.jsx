@@ -33,9 +33,7 @@ export default function HomePage() {
   }, []);
 
   const featuredEvent = events.find((item) => item.featured) || events[0] || null;
-  const compactLineup = featuredEvent
-    ? events.filter((item) => item.id !== featuredEvent.id).slice(0, 4)
-    : [];
+  const compactLineup = events.slice(0, 4);
 
   return (
     <>
@@ -156,10 +154,16 @@ export default function HomePage() {
                 <div className="home-lineup-wrap">
                   <div className="lineup-subhead">
                     <h3>Event Lineup</h3>
-                    <Link to="/events" className="event-row-action">
-                      Full list
-                      <ArrowRight size={14} aria-hidden="true" />
-                    </Link>
+                    <div className="registration-actions">
+                      <Link to="/events" className="event-row-action">
+                        All events
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </Link>
+                      <Link to="/editions" className="event-row-action">
+                        Past Gallery
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
 
                   <div className="ledger-columns" aria-hidden="true">
@@ -173,7 +177,7 @@ export default function HomePage() {
 
                   <div className="event-ledger">
                     {compactLineup.map((event, idx) => (
-                      <EventRow key={event.id} event={event} index={idx + 1} compact />
+                      <EventRow key={event.id} event={event} index={idx} compact />
                     ))}
                   </div>
                 </div>
