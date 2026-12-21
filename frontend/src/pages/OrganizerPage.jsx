@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchEvents } from '../api/eventsApi.js';
 import { EVENT_STATUS_LABELS } from '../data/events.js';
-import { SAMPLE_BASELINE_PARTICIPANTS } from '../data/participants.js';
 import { useDemo } from '../context/DemoContext.jsx';
 import { StateBanner } from '../components/StateNotice.jsx';
 
@@ -20,7 +19,7 @@ function formatSavedDate(isoString) {
 export default function OrganizerPage() {
   const { registrations } = useDemo();
   const [events, setEvents] = useState([]);
-  const [selectedEventId, setSelectedEventId] = useState('data-sprint');
+  const [selectedEventId, setSelectedEventId] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -50,14 +49,12 @@ export default function OrganizerPage() {
   const selectedEvent = events.find((event) => event.id === selectedEventId) || null;
 
   const roster = useMemo(() => {
-    const baseline = SAMPLE_BASELINE_PARTICIPANTS[selectedEventId] || [];
     const localDemoEntries = registrations.filter((entry) => entry.eventId === selectedEventId);
-    const combined = [...localDemoEntries, ...baseline];
 
     const term = searchTerm.trim().toLowerCase();
-    if (!term) return combined;
+    if (!term) return localDemoEntries;
 
-    return combined.filter(
+    return localDemoEntries.filter(
       (person) =>
         String(person.participantName || '').toLowerCase().includes(term) ||
         String(person.participantEmail || '').toLowerCase().includes(term)
@@ -85,7 +82,7 @@ export default function OrganizerPage() {
         <div className="container">
           <div style={{ marginBottom: '28px' }}>
             <StateBanner variant="info" title="Demo Organizer View — local preview only">
-              No organizer credentials are required in this prototype. Baseline rows are marked Sample, and registrations you submit as the Demo Student are marked Demo Student.
+              This prototype roster shows registrations submitted by the Demo Student in this browser.
             </StateBanner>
           </div>
 
@@ -183,7 +180,7 @@ export default function OrganizerPage() {
                   <p className="empty-state-text">
                     {searchTerm.trim()
                       ? 'No roster entries match your search query.'
-                      : 'This event has no sample or demo student registrations yet.'}
+                      : 'This event has no demo student registrations yet.'}
                   </p>
                   {selectedEvent && (
                     <Link to={`/events/${selectedEvent.id}`} className="btn btn-primary btn-sm">
@@ -214,7 +211,7 @@ export default function OrganizerPage() {
                           </td>
                           <td>{entry.participantEmail}</td>
                           <td>
-                            {entry.source === 'demo-student' ? 'Demo Student' : 'Sample'}
+                            Demo Student
                           </td>
                           <td className="status-text status-text--open">Confirmed</td>
                           <td className="tabular-nums">{formatSavedDate(entry.createdAt)}</td>
