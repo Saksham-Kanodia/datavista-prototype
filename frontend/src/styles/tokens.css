@@ -1,0 +1,48 @@
+:root {
+  /* Poster palette: matte charcoal, warm off-white paper, single vermilion accent */
+  --bg-charcoal: #1e2022;
+  --bg-charcoal-deep: #151719;
+  --bg-charcoal-surface: #25282b;
+  --rule-dark: rgba(242, 239, 233, 0.16);
+  --rule-dark-strong: rgba(242, 239, 233, 0.32);
+  --ink-on-dark: #f2efe9;
+  --ink-on-dark-muted: #b5b0a8;
+
+  --bg-paper: #f2efe9;
+  --bg-paper-band: #e7e2d8;
+  --bg-surface: #faf8f4;
+  --rule-light: rgba(24, 25, 27, 0.16);
+  --rule-light-strong: rgba(24, 25, 27, 0.34);
+  --ink: #18191b;
+  --ink-muted: #524e47;
+
+  /* Single accent: vermilion */
+  --accent: #d93b2b;
+  --accent-hover: #bc2f20;
+  --accent-text-on-light: #b82d1f;
+  --accent-soft: rgba(217, 59, 43, 0.08);
+  --accent-rule: rgba(217, 59, 43, 0.85);
+
+  /* Semantic text states (always paired with explicit text labels) */
+  --state-open: #165e33;
+  --state-open-bg: #edf5ef;
+  --state-open-rule: rgba(22, 94, 51, 0.3);
+  --state-full: #8a4308;
+  --state-closed: #4a4742;
+  --state-error: #9e1f14;
+  --state-error-bg: #fbf1ef;
+  --state-error-rule: rgba(158, 31, 20, 0.32);
+
+  /* Typography */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Layout & crisp print geometry */
+  --container-max: 1240px;
+  --header-height: 64px;
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-med: 240ms;
+}
