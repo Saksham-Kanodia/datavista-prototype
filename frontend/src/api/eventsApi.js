@@ -1,11 +1,18 @@
 import { SAMPLE_EVENTS } from '../data/events.js';
 
-const REQUEST_TIMEOUT_MS = 6500;
+const REQUEST_TIMEOUT_MS = 75000;
+const RENDER_API_BASE_URL = 'https://datavista-api-pwlq.onrender.com';
 
 export function getApiBaseUrl() {
   const raw = import.meta.env?.VITE_API_BASE_URL;
-  if (!raw || typeof raw !== 'string') return '';
-  return raw.trim().replace(/\/+$/, '');
+  const baseUrl = typeof raw === 'string' ? raw.trim().replace(/\/+$/, '') : '';
+  const deployedOnVercel = Boolean(import.meta.env?.VITE_VERCEL_ENV);
+
+  if (deployedOnVercel && (!baseUrl || baseUrl === RENDER_API_BASE_URL)) {
+    return '/api';
+  }
+
+  return baseUrl;
 }
 
 export function isRemoteApiConfigured() {
@@ -63,10 +70,10 @@ async function fetchJson(url) {
   }
 }
 
-export async function fetchEvents({ forceSample = false } = {}) {
+export async function fetchEvents() {
   const baseUrl = getApiBaseUrl();
 
-  if (!baseUrl || forceSample) {
+  if (!baseUrl) {
     return {
       events: SAMPLE_EVENTS,
       source: 'sample'
@@ -83,10 +90,10 @@ export async function fetchEvents({ forceSample = false } = {}) {
   };
 }
 
-export async function fetchEventById(eventId, { forceSample = false } = {}) {
+export async function fetchEventById(eventId) {
   const baseUrl = getApiBaseUrl();
 
-  if (!baseUrl || forceSample) {
+  if (!baseUrl) {
     const found = SAMPLE_EVENTS.find((event) => event.id === eventId) || null;
     if (!found) {
       const err = new Error('Event not found');

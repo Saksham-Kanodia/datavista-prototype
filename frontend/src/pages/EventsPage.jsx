@@ -21,15 +21,15 @@ export default function EventsPage() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedStatus, setSelectedStatus] = useState('all');
 
-  async function loadAllEvents({ forceSample = false } = {}) {
+  async function loadAllEvents() {
     setLoading(true);
     setError(null);
     try {
-      const result = await fetchEvents({ forceSample });
+      const result = await fetchEvents();
       setEvents(result.events);
       setSource(result.source);
-    } catch (err) {
-      setError(err.message || 'Unable to fetch events from the configured API.');
+    } catch {
+      setError('Try again in a moment.');
     } finally {
       setLoading(false);
     }
@@ -71,7 +71,7 @@ export default function EventsPage() {
           <div className="page-hero-rule" aria-hidden="true" />
           <h1 className="page-hero-title">Events</h1>
           <p className="page-hero-lead">
-            Scannable lineup of sample DATAVISTA sessions across open, full, and closed registration states.
+            Browse DATAVISTA sessions and check their registration status.
           </p>
         </div>
       </section>
@@ -131,7 +131,7 @@ export default function EventsPage() {
           {source === 'sample' && !loading && !error && (
             <div style={{ marginBottom: '24px' }}>
               <StateBanner variant="info" title="Sample event data">
-                Configure <code>VITE_API_BASE_URL</code> to load live events from the Render API.
+                This local preview is using bundled events.
               </StateBanner>
             </div>
           )}
@@ -141,24 +141,11 @@ export default function EventsPage() {
           ) : error ? (
             <StateBanner
               variant="error"
-              title="Could not load events from the API"
+              title="Events are temporarily unavailable"
               action={
-                <div className="registration-actions">
-                  <button
-                    type="button"
-                    className="btn btn-outline-light btn-sm"
-                    onClick={() => loadAllEvents()}
-                  >
-                    Retry
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-dark btn-sm"
-                    onClick={() => loadAllEvents({ forceSample: true })}
-                  >
-                    Use sample data
-                  </button>
-                </div>
+                <button type="button" className="btn btn-outline-light btn-sm" onClick={() => loadAllEvents()}>
+                  Retry
+                </button>
               }
             >
               {error}
@@ -167,7 +154,7 @@ export default function EventsPage() {
             <div className="empty-state" role="status" aria-live="polite">
               <h2 className="empty-state-title">No matching events</h2>
               <p className="empty-state-text">
-                No sample events match your search or filters. Clear them to view the full lineup.
+                No events match your search or filters. Clear them to view the full lineup.
               </p>
               <button type="button" className="btn btn-primary btn-sm" onClick={resetFilters}>
                 Reset filters

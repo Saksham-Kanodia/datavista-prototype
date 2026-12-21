@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/api/events",
+      "destination": "https://datavista-api-pwlq.onrender.com/events"
+    },
+    {
+      "source": "/api/events/:eventId",
+      "destination": "https://datavista-api-pwlq.onrender.com/events/:eventId"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

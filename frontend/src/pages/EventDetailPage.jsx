@@ -18,19 +18,19 @@ export default function EventDetailPage() {
   const [notFound, setNotFound] = useState(false);
   const [feedback, setFeedback] = useState(null);
 
-  async function loadDetail({ forceSample = false } = {}) {
+  async function loadDetail() {
     setLoading(true);
     setError(null);
     setNotFound(false);
     setFeedback(null);
     try {
-      const result = await fetchEventById(eventId, { forceSample });
+      const result = await fetchEventById(eventId);
       setEvent(result.event);
     } catch (err) {
       if (err.status === 404) {
         setNotFound(true);
       } else {
-        setError(err.message || 'Unable to load this event right now.');
+        setError('Try again in a moment.');
       }
     } finally {
       setLoading(false);
@@ -103,7 +103,7 @@ export default function EventDetailPage() {
             </Link>
             <h1 className="page-hero-title">Event not found</h1>
             <p className="page-hero-lead">
-              We could not find a sample event matching <code>{eventId}</code>.
+              We could not find an event matching <code>{eventId}</code>.
             </p>
           </div>
         </section>
@@ -140,24 +140,11 @@ export default function EventDetailPage() {
           <div className="container">
             <StateBanner
               variant="error"
-              title="API request failed"
+              title="Event details are temporarily unavailable"
               action={
-                <div className="registration-actions">
-                  <button
-                    type="button"
-                    className="btn btn-outline-light btn-sm"
-                    onClick={() => loadDetail()}
-                  >
-                    Retry
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-dark btn-sm"
-                    onClick={() => loadDetail({ forceSample: true })}
-                  >
-                    Load sample event
-                  </button>
-                </div>
+                <button type="button" className="btn btn-outline-light btn-sm" onClick={() => loadDetail()}>
+                  Retry
+                </button>
               }
             >
               {error}

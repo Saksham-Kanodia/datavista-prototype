@@ -15,14 +15,14 @@ export default function HomePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  async function loadHomeEvents({ forceSample = false } = {}) {
+  async function loadHomeEvents() {
     setLoading(true);
     setError(null);
     try {
-      const result = await fetchEvents({ forceSample });
+      const result = await fetchEvents();
       setEvents(result.events);
-    } catch (err) {
-      setError(err.message || 'Unable to load events right now.');
+    } catch {
+      setError('Try again in a moment.');
     } finally {
       setLoading(false);
     }
@@ -82,24 +82,11 @@ export default function HomePage() {
           ) : error ? (
             <StateBanner
               variant="error"
-              title="Could not reach the events API"
+              title="Events are temporarily unavailable"
               action={
-                <div className="registration-actions">
-                  <button
-                    type="button"
-                    className="btn btn-outline-light btn-sm"
-                    onClick={() => loadHomeEvents()}
-                  >
-                    Retry
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-dark btn-sm"
-                    onClick={() => loadHomeEvents({ forceSample: true })}
-                  >
-                    Use sample data
-                  </button>
-                </div>
+                <button type="button" className="btn btn-outline-light btn-sm" onClick={() => loadHomeEvents()}>
+                  Retry
+                </button>
               }
             >
               {error}

@@ -24,19 +24,19 @@ export default function OrganizerPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  async function loadOrganizerEvents({ forceSample = false } = {}) {
+  async function loadOrganizerEvents() {
     setLoading(true);
     setError(null);
     try {
-      const result = await fetchEvents({ forceSample });
+      const result = await fetchEvents();
       setEvents(result.events);
       if (result.events.length > 0) {
         setSelectedEventId((current) =>
           result.events.some((ev) => ev.id === current) ? current : result.events[0].id
         );
       }
-    } catch (err) {
-      setError(err.message || 'Unable to load event list.');
+    } catch {
+      setError('Try again in a moment.');
     } finally {
       setLoading(false);
     }
@@ -91,24 +91,11 @@ export default function OrganizerPage() {
           ) : error ? (
             <StateBanner
               variant="error"
-              title="Could not load events for organizer view"
+              title="Events are temporarily unavailable"
               action={
-                <div className="registration-actions">
-                  <button
-                    type="button"
-                    className="btn btn-outline-light btn-sm"
-                    onClick={() => loadOrganizerEvents()}
-                  >
-                    Retry
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-dark btn-sm"
-                    onClick={() => loadOrganizerEvents({ forceSample: true })}
-                  >
-                    Use sample data
-                  </button>
-                </div>
+                <button type="button" className="btn btn-outline-light btn-sm" onClick={() => loadOrganizerEvents()}>
+                  Retry
+                </button>
               }
             >
               {error}
