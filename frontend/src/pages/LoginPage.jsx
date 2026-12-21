@@ -76,6 +76,7 @@ export default function LoginPage() {
         return;
       }
       if (session) logoutDemo();
+      navigate('/', { replace: true, state: { loginSucceeded: true } });
     } catch {
       setFormMessage('Login is temporarily unavailable. Try again in a moment.');
     } finally {

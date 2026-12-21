@@ -1,3 +1,11 @@
+.login-success-toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 100;
+  max-width: calc(100% - 32px);
+}
+
 /* Home Hero: oversized left-aligned wordmark + right architectural plate */
 .hero {
   color: var(--ink-on-dark);

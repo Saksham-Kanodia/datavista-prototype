@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { fetchEvents } from '../api/eventsApi.js';
 import { EVENT_STATUS_LABELS } from '../data/events.js';
@@ -11,6 +11,9 @@ import GalleryCarousel from '../components/GalleryCarousel.jsx';
 import { EventsSkeleton, StateBanner } from '../components/StateNotice.jsx';
 
 export default function HomePage() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [showLoginSuccess, setShowLoginSuccess] = useState(false);
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -32,11 +35,33 @@ export default function HomePage() {
     loadHomeEvents();
   }, []);
 
+  useEffect(() => {
+    if (!location.state?.loginSucceeded) return;
+
+    setShowLoginSuccess(true);
+    navigate(
+      { pathname: location.pathname, search: location.search, hash: location.hash },
+      { replace: true, state: null }
+    );
+  }, [location, navigate]);
+
+  useEffect(() => {
+    if (!showLoginSuccess) return;
+
+    const timer = window.setTimeout(() => setShowLoginSuccess(false), 4000);
+    return () => window.clearTimeout(timer);
+  }, [showLoginSuccess]);
+
   const featuredEvent = events.find((item) => item.featured) || events[0] || null;
   const compactLineup = events.slice(0, 4);
 
   return (
     <>
+      {showLoginSuccess && (
+        <div className="login-success-toast">
+          <StateBanner variant="success" title="Login successful" />
+        </div>
+      )}
       <section className="hero print-surface" aria-labelledby="hero-heading">
         <div className="container hero-grid">
           <div className="hero-copy">
